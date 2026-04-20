@@ -13,7 +13,7 @@ const transporter = nodemailer.createTransport({
 function generateOTP() {
   return Math.floor(100000 + Math.random() * 900000).toString();
 }
-
+//Send OTP mail
 async function sendOTPEmail(toEmail) {
   const otp = generateOTP();
 
