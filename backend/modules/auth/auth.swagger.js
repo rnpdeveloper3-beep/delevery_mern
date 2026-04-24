@@ -49,7 +49,77 @@ const authSwagger = {
         },
       },
     },
-
+"/api/v1/users/register": {
+  post: {
+    tags: ["Auth"],
+    summary: "Register user",
+    description: "Registers a user with avatar upload",
+    requestBody: {
+      required: true,
+      content: {
+        "multipart/form-data": {
+          schema: {
+            type: "object",
+            required: ["name", "gender", "email", "phone", "lat", "lng", "avatar"],
+            properties: {
+              name: {
+                type: "string",
+                example: "Shriniwas",
+              },
+              gender: {
+                type: "string",
+                example: "m",
+              },
+              email: {
+                type: "string",
+                format: "email",
+                example: "ssdnri@gmail.comd",
+              },
+              phone: {
+                type: "string",
+                example: "12245622",
+              },
+              lat: {
+                type: "number",
+                example: 13.0827,
+              },
+              lng: {
+                type: "number",
+                example: 80.2707,
+              },
+              avatar: {
+                type: "string",
+                format: "binary",
+              },
+            },
+          },
+        },
+      },
+    },
+    responses: {
+      201: {
+        description: "User registered successfully",
+        content: {
+          "application/json": {
+            schema: {
+              $ref: "#/components/schemas/CommonSuccessResponse",
+            },
+          },
+        },
+      },
+      400: {
+        description: "Invalid request",
+        content: {
+          "application/json": {
+            schema: {
+              $ref: "#/components/schemas/CommonErrorResponse",
+            },
+          },
+        },
+      },
+    },
+  },
+},
     "/api/v1/auth/sms-verify-otp": {
       post: {
         tags: ["Auth"],

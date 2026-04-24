@@ -1,217 +1,346 @@
-const swaggerJsdoc = require('swagger-jsdoc');
-
-const options = {
-  definition: {
-    openapi: '3.0.3',
-    info: {
-      title: 'Sample API',
-      version: '1.0.0',
-      description: 'API documentation example',
+const authSwagger = {
+  tags: [
+    {
+      name: "Auth",
+      description: "Authentication and OTP APIs",
     },
-    servers: [
-      {
-        url: process.env.SERVER_URL || 'http://127.0.0.1:3000/',
+  ],
+
+  paths: {
+    "/api/v1/auth/sms-send-otp": {
+      post: {
+        tags: ["Auth"],
+        summary: "Send OTP to phone",
+        description: "Sends SMS OTP to the provided phone number",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/SmsSendOtpRequest",
+              },
+              example: {
+                phone: "+916381839961",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "SMS OTP sent successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonSuccessResponse",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Invalid request",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonErrorResponse",
+                },
+              },
+            },
+          },
+        },
       },
-    ],
-    tags: [
-      {
-        name: 'Auth',
-        description: 'Authentication APIs',
+    },
+
+    "/api/v1/users/register": {
+      post: {
+        tags: ["Auth"],
+        summary: "Register user",
+        description: "Registers a user with avatar upload",
+        requestBody: {
+          required: true,
+          content: {
+            "multipart/form-data": {
+              schema: {
+                $ref: "#/components/schemas/RegisterUserRequest",
+              },
+            },
+          },
+        },
+        responses: {
+          201: {
+            description: "User registered successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonSuccessResponse",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Invalid request",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonErrorResponse",
+                },
+              },
+            },
+          },
+        },
       },
-    ],
+    },
+
+    "/api/v1/auth/sms-verify-otp": {
+      post: {
+        tags: ["Auth"],
+        summary: "Verify phone OTP",
+        description: "Verifies SMS OTP for the provided phone number",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/SmsVerifyOtpRequest",
+              },
+              example: {
+                phone: "+916381839961",
+                otp: "283868",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "SMS OTP verified successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonSuccessResponse",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Invalid OTP or request",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonErrorResponse",
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+
+    "/api/v1/auth/send-otp": {
+      post: {
+        tags: ["Auth"],
+        summary: "Send OTP to email",
+        description: "Sends email OTP to the provided email address",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/EmailSendOtpRequest",
+              },
+              example: {
+                email: "shrinivasan564@gmail.com",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "Email OTP sent successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonSuccessResponse",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Invalid request",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonErrorResponse",
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+
+    "/api/v1/auth/verify-otp": {
+      post: {
+        tags: ["Auth"],
+        summary: "Verify email OTP",
+        description: "Verifies email OTP for the provided email address",
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                $ref: "#/components/schemas/EmailVerifyOtpRequest",
+              },
+              example: {
+                email: "shrinivasan564@gmail.com",
+                otp: "543209",
+              },
+            },
+          },
+        },
+        responses: {
+          200: {
+            description: "Email OTP verified successfully",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonSuccessResponse",
+                },
+              },
+            },
+          },
+          400: {
+            description: "Invalid OTP or request",
+            content: {
+              "application/json": {
+                schema: {
+                  $ref: "#/components/schemas/CommonErrorResponse",
+                },
+              },
+            },
+          },
+        },
+      },
+    },
   },
-  apis: [], // keep empty if using full spec below
+
+  schemas: {
+    RegisterUserRequest: {
+      type: "object",
+      required: ["name", "gender", "email", "phone", "lat", "lng", "avatar"],
+      properties: {
+        name: {
+          type: "string",
+          example: "Shriniwas",
+        },
+        gender: {
+          type: "string",
+          example: "m",
+        },
+        email: {
+          type: "string",
+          format: "email",
+          example: "ssdnri@gmail.com",
+        },
+        phone: {
+          type: "string",
+          example: "12245622",
+        },
+        lat: {
+          type: "number",
+          example: 13.0827,
+        },
+        lng: {
+          type: "number",
+          example: 80.2707,
+        },
+        avatar: {
+          type: "string",
+          format: "binary",
+        },
+      },
+    },
+
+    SmsSendOtpRequest: {
+      type: "object",
+      required: ["phone"],
+      properties: {
+        phone: {
+          type: "string",
+          example: "+916381839961",
+        },
+      },
+    },
+
+    SmsVerifyOtpRequest: {
+      type: "object",
+      required: ["phone", "otp"],
+      properties: {
+        phone: {
+          type: "string",
+          example: "+916381839961",
+        },
+        otp: {
+          type: "string",
+          example: "283868",
+        },
+      },
+    },
+
+    EmailSendOtpRequest: {
+      type: "object",
+      required: ["email"],
+      properties: {
+        email: {
+          type: "string",
+          format: "email",
+          example: "shrinivasan564@gmail.com",
+        },
+      },
+    },
+
+    EmailVerifyOtpRequest: {
+      type: "object",
+      required: ["email", "otp"],
+      properties: {
+        email: {
+          type: "string",
+          format: "email",
+          example: "shrinivasan564@gmail.com",
+        },
+        otp: {
+          type: "string",
+          example: "543209",
+        },
+      },
+    },
+
+    CommonSuccessResponse: {
+      type: "object",
+      properties: {
+        success: {
+          type: "boolean",
+          example: true,
+        },
+        message: {
+          type: "string",
+          example: "Success",
+        },
+      },
+    },
+
+    CommonErrorResponse: {
+      type: "object",
+      properties: {
+        success: {
+          type: "boolean",
+          example: false,
+        },
+        message: {
+          type: "string",
+          example: "Invalid request",
+        },
+      },
+    },
+  },
 };
 
-const swaggerSpec = swaggerJsdoc(options);
-
-// full manual spec
-swaggerSpec.paths = {
-  '/api/v1/auth/sms-send-otp': {
-    post: {
-      tags: ['Auth'],
-      summary: 'Send OTP to phone number',
-      requestBody: {
-        required: true,
-        content: {
-          'application/json': {
-            schema: {
-              type: 'object',
-              required: ['phone'],
-              properties: {
-                phone: {
-                  type: 'string',
-                  example: '+916381839961',
-                },
-              },
-            },
-          },
-        },
-      },
-      responses: {
-        200: {
-          description: 'OTP sent successfully',
-          content: {
-            'application/json': {
-              example: {
-                success: true,
-                message: 'OTP sent successfully',
-                data: {},
-              },
-            },
-          },
-        },
-        400: {
-          description: 'Bad request',
-        },
-        500: {
-          description: 'Internal server error',
-        },
-      },
-    },
-  },
-
-  '/api/v1/auth/sms-verify-otp': {
-    post: {
-      tags: ['Auth'],
-      summary: 'Verify phone OTP',
-      requestBody: {
-        required: true,
-        content: {
-          'application/json': {
-            schema: {
-              type: 'object',
-              required: ['phone', 'otp'],
-              properties: {
-                phone: {
-                  type: 'string',
-                  example: '+916381839961',
-                },
-                otp: {
-                  type: 'string',
-                  example: '283868',
-                },
-              },
-            },
-          },
-        },
-      },
-      responses: {
-        200: {
-          description: 'OTP verified successfully',
-          content: {
-            'application/json': {
-              example: {
-                success: true,
-                message: 'OTP verified successfully',
-                data: {},
-              },
-            },
-          },
-        },
-        400: {
-          description: 'Invalid OTP or bad request',
-        },
-        500: {
-          description: 'Internal server error',
-        },
-      },
-    },
-  },
-
-  '/api/v1/auth/send-otp': {
-    post: {
-      tags: ['Auth'],
-      summary: 'Send OTP to email',
-      requestBody: {
-        required: true,
-        content: {
-          'application/json': {
-            schema: {
-              type: 'object',
-              required: ['email'],
-              properties: {
-                email: {
-                  type: 'string',
-                  format: 'email',
-                  example: 'shrinivasan564@gmail.com',
-                },
-              },
-            },
-          },
-        },
-      },
-      responses: {
-        200: {
-          description: 'OTP sent successfully',
-          content: {
-            'application/json': {
-              example: {
-                success: true,
-                message: 'OTP sent successfully',
-                data: {},
-              },
-            },
-          },
-        },
-        400: {
-          description: 'Bad request',
-        },
-        500: {
-          description: 'Internal server error',
-        },
-      },
-    },
-  },
-
-  '/api/v1/auth/verify-otp': {
-    post: {
-      tags: ['Auth'],
-      summary: 'Verify email OTP',
-      requestBody: {
-        required: true,
-        content: {
-          'application/json': {
-            schema: {
-              type: 'object',
-              required: ['email', 'otp'],
-              properties: {
-                email: {
-                  type: 'string',
-                  format: 'email',
-                  example: 'shrinivasan564@gmail.com',
-                },
-                otp: {
-                  type: 'string',
-                  example: '543209',
-                },
-              },
-            },
-          },
-        },
-      },
-      responses: {
-        200: {
-          description: 'OTP verified successfully',
-          content: {
-            'application/json': {
-              example: {
-                success: true,
-                message: 'OTP verified successfully',
-                data: {},
-              },
-            },
-          },
-        },
-        400: {
-          description: 'Invalid OTP or bad request',
-        },
-        500: {
-          description: 'Internal server error',
-        },
-      },
-    },
-  },
-};
-
-module.exports = swaggerSpec;
+module.exports = authSwagger;
