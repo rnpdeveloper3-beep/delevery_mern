@@ -8,13 +8,15 @@ const {
   incrementAttempts,
 } = require("./password_gen");
 
-const TWILIO_PHONE_NUMBER = process.env.TWILIO_PHONE_NUMBER;
-const MAX_ATTEMPTS = Number(process.env.OTP_MAX_ATTEMPTS || 5);
+// Uncomment this code for production
+// const TWILIO_PHONE_NUMBER = process.env.TWILIO_PHONE_NUMBER;
+// const MAX_ATTEMPTS = Number(process.env.OTP_MAX_ATTEMPTS || 5);
 
-if (!TWILIO_PHONE_NUMBER) {
-  throw new Error("Missing TWILIO_PHONE_NUMBER");
-}
+// if (!TWILIO_PHONE_NUMBER) {
+//   throw new Error("Missing TWILIO_PHONE_NUMBER");
+// }
 
+// Uncomment this code for production
 async function sendOtp(req, res) {
   try {
     const { phone } = req.body;
@@ -30,6 +32,7 @@ async function sendOtp(req, res) {
 
     saveOtp(phone, otp);
 
+    
     await twilioClient.messages.create({
       body: buildOtpMessage(otp),
       from: TWILIO_PHONE_NUMBER,
